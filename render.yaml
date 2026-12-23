@@ -1,0 +1,17 @@
+# Free demo: data resets on restart. To keep data, use a paid plan, add a disk
+# mounted at /var/data and set VASTRA_DATA_DIR=/var/data.
+services:
+  - type: web
+    name: vastra-store
+    runtime: python
+    plan: free
+    buildCommand: echo ok
+    startCommand: python -m shop_server.server --host 0.0.0.0
+    healthCheckPath: /api/health
+    envVars:
+      - key: VASTRA_PRODUCTION
+        value: "1"
+      - key: VASTRA_TRUST_PROXY
+        value: "1"
+      - key: VASTRA_OWNER_PASSCODE
+        sync: false

@@ -1,0 +1,305 @@
+{
+  "id": "vastra",
+  "name": "VASTRA",
+  "tagline": "Modern Indian Essentials",
+  "description": "Modern Indian essentials in natural fabrics: linen shirts, handloom kurtas, bias-cut dresses and selvedge denim.",
+  "freeShippingOver": 2999,
+  "theme": {
+    "accent": "#b4552d",
+    "accentDark": "#8e3f1f"
+  },
+  "hero": {
+    "eyebrow": "Summer 2026 — The Linen Edit",
+    "titleLines": [
+      "Made slowly.",
+      "Worn for years."
+    ],
+    "text": "Modern Indian essentials cut from linen, handloom cotton and selvedge denim — small batches, fair mills, free repairs for life."
+  },
+  "highlights": [
+    "Handloom woven in Tamil Nadu",
+    "Free repairs for life",
+    "New: The Linen Edit"
+  ],
+  "collection": {
+    "title": "Eight pieces. Endless summers.",
+    "text": "Linen, handloom cotton and selvedge denim — filter by category, preview in quick view, and save what you love."
+  },
+  "story": {
+    "title": "Clothes with a paper trail",
+    "text": "We work with two family-run mills in Tamil Nadu and a small stitching unit in Jaipur. Natural dyes, fair wages — and a free repair service for every piece we sell.",
+    "values": [
+      "Organic cotton and European flax linen",
+      "Handloom and khadi woven with family-run mills",
+      "Plastic-free packaging and free repairs for life"
+    ],
+    "facts": [
+      {
+        "label": "Family-run mills",
+        "value": "2"
+      },
+      {
+        "label": "Natural fibres",
+        "value": "100%"
+      },
+      {
+        "label": "Repairs for life",
+        "value": "Free"
+      },
+      {
+        "label": "Plastic in packaging",
+        "value": "0g"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "linen-camp-shirt",
+      "name": "Linen Camp Shirt",
+      "category": "Shirts",
+      "price": 2490,
+      "compareAt": 2990,
+      "badge": "Bestseller",
+      "stock": 24,
+      "lowStock": 6,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Sand",
+          "hex": "#cdb998"
+        },
+        {
+          "name": "Ink",
+          "hex": "#1e1b16"
+        },
+        {
+          "name": "Olive",
+          "hex": "#7a8055"
+        }
+      ],
+      "description": "Airy 100% linen with a relaxed camp collar and mother-of-pearl buttons. Cut for movement, made for long summer evenings.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 750\"><rect width=\"600\" height=\"750\" fill=\"#efe6d8\"/><ellipse cx=\"300\" cy=\"662\" rx=\"165\" ry=\"18\" fill=\"#e0d3bf\"/><path d=\"M205 195 L265 168 L300 205 L335 168 L395 195 L465 305 L408 345 L378 300 L378 605 L222 605 L222 300 L192 345 L135 305 Z\" fill=\"#cdb998\"/><path d=\"M265 168 L300 250 L335 168\" fill=\"none\" stroke=\"#b39d7b\" stroke-width=\"10\" stroke-linejoin=\"round\"/><line x1=\"300\" y1=\"250\" x2=\"300\" y2=\"605\" stroke=\"#b39d7b\" stroke-width=\"6\"/><circle cx=\"300\" cy=\"320\" r=\"7\" fill=\"#8f7a5c\"/><circle cx=\"300\" cy=\"400\" r=\"7\" fill=\"#8f7a5c\"/><circle cx=\"300\" cy=\"480\" r=\"7\" fill=\"#8f7a5c\"/></svg>"
+    },
+    {
+      "id": "oversized-tee",
+      "name": "Oversized Tee",
+      "category": "Tees",
+      "price": 990,
+      "compareAt": null,
+      "badge": "New",
+      "stock": 60,
+      "lowStock": 10,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Sage",
+          "hex": "#7d9270"
+        },
+        {
+          "name": "Ink",
+          "hex": "#1e1b16"
+        },
+        {
+          "name": "Rust",
+          "hex": "#b4552d"
+        }
+      ],
+      "description": "Heavyweight 240 gsm organic cotton with a dropped shoulder and boxy fit. Garment-dyed in small batches.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 750\"><rect width=\"600\" height=\"750\" fill=\"#dfe5d8\"/><ellipse cx=\"300\" cy=\"662\" rx=\"170\" ry=\"18\" fill=\"#c9d2bf\"/><path d=\"M190 200 L260 170 Q300 205 340 170 L410 200 L470 300 L410 340 L380 300 L380 600 Q300 625 220 600 L220 300 L190 340 L130 300 Z\" fill=\"#7d9270\"/><path d=\"M260 170 Q300 215 340 170\" fill=\"none\" stroke=\"#5f7354\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "id": "handloom-kurta",
+      "name": "Handloom Kurta",
+      "category": "Kurtas",
+      "price": 1890,
+      "compareAt": 2290,
+      "badge": "Handloom",
+      "stock": 18,
+      "lowStock": 6,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Terracotta",
+          "hex": "#b4552d"
+        },
+        {
+          "name": "Ecru",
+          "hex": "#e9dcc6"
+        },
+        {
+          "name": "Indigo",
+          "hex": "#3f5d86"
+        }
+      ],
+      "description": "Handwoven cotton from a family mill in Tamil Nadu, with side slits and a relaxed straight cut that breathes.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 750\"><rect width=\"600\" height=\"750\" fill=\"#f1e4dc\"/><ellipse cx=\"300\" cy=\"670\" rx=\"160\" ry=\"18\" fill=\"#e3d1c6\"/><path d=\"M215 180 L270 158 L300 205 L330 158 L385 180 L430 290 L382 318 L360 275 L368 640 L232 640 L240 275 L218 318 L170 290 Z\" fill=\"#b4552d\"/><path d=\"M270 158 L300 232 L330 158\" fill=\"none\" stroke=\"#8e3f1f\" stroke-width=\"9\" stroke-linejoin=\"round\"/><line x1=\"300\" y1=\"232\" x2=\"300\" y2=\"640\" stroke=\"#8e3f1f\" stroke-width=\"5\" stroke-dasharray=\"14 12\"/></svg>"
+    },
+    {
+      "id": "selvedge-jacket",
+      "name": "Selvedge Jacket",
+      "category": "Outerwear",
+      "price": 4290,
+      "compareAt": null,
+      "badge": "Limited",
+      "stock": 8,
+      "lowStock": 4,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Indigo",
+          "hex": "#3f5d86"
+        },
+        {
+          "name": "Black",
+          "hex": "#24252a"
+        },
+        {
+          "name": "Moss",
+          "hex": "#66704a"
+        }
+      ],
+      "description": "13.5 oz selvedge denim, chain-stitched and built to fade with you. Only 80 jackets in this run.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 750\"><rect width=\"600\" height=\"750\" fill=\"#dfe4ee\"/><ellipse cx=\"300\" cy=\"664\" rx=\"170\" ry=\"18\" fill=\"#ccd5e4\"/><path d=\"M205 190 L265 165 L300 200 L335 165 L395 190 L470 300 L410 342 L378 298 L378 600 L222 600 L222 298 L190 342 L130 300 Z\" fill=\"#3f5d86\"/><path d=\"M265 165 L300 240 L335 165\" fill=\"none\" stroke=\"#2c4364\" stroke-width=\"10\" stroke-linejoin=\"round\"/><line x1=\"300\" y1=\"240\" x2=\"300\" y2=\"600\" stroke=\"#2c4364\" stroke-width=\"6\"/><rect x=\"235\" y=\"360\" width=\"52\" height=\"64\" rx=\"4\" fill=\"#34507a\" stroke=\"#2c4364\" stroke-width=\"4\"/><rect x=\"313\" y=\"360\" width=\"52\" height=\"64\" rx=\"4\" fill=\"#34507a\" stroke=\"#2c4364\" stroke-width=\"4\"/><circle cx=\"300\" cy=\"290\" r=\"6\" fill=\"#d9c9a3\"/><circle cx=\"300\" cy=\"345\" r=\"6\" fill=\"#d9c9a3\"/></svg>"
+    },
+    {
+      "id": "pleated-trousers",
+      "name": "Pleated Trousers",
+      "category": "Bottoms",
+      "price": 2190,
+      "compareAt": 2590,
+      "badge": "New",
+      "stock": 32,
+      "lowStock": 8,
+      "sizes": [
+        "28",
+        "30",
+        "32",
+        "34"
+      ],
+      "colors": [
+        {
+          "name": "Olive",
+          "hex": "#6f7a5a"
+        },
+        {
+          "name": "Stone",
+          "hex": "#c9bfae"
+        }
+      ],
+      "description": "Double-pleated cotton twill trousers with a high rise and a clean, falling leg that holds its shape all day.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 750\"><rect width=\"600\" height=\"750\" fill=\"#e9e4d6\"/><ellipse cx=\"300\" cy=\"668\" rx=\"170\" ry=\"18\" fill=\"#d8d1c0\"/><path d=\"M205 155 L395 155 L425 620 L318 620 L300 330 L282 620 L175 620 Z\" fill=\"#6f7a5a\"/><rect x=\"205\" y=\"155\" width=\"190\" height=\"42\" fill=\"#5c674a\"/><line x1=\"300\" y1=\"197\" x2=\"300\" y2=\"330\" stroke=\"#5c674a\" stroke-width=\"6\"/><line x1=\"235\" y1=\"240\" x2=\"215\" y2=\"610\" stroke=\"#5c674a\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"365\" y1=\"240\" x2=\"385\" y2=\"610\" stroke=\"#5c674a\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"286\" y=\"165\" width=\"28\" height=\"16\" rx=\"4\" fill=\"#8a9474\"/></svg>"
+    },
+    {
+      "id": "bias-dress",
+      "name": "Bias-Cut Midi Dress",
+      "category": "Dresses",
+      "price": 3290,
+      "compareAt": null,
+      "badge": "Runway",
+      "stock": 12,
+      "lowStock": 5,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        {
+          "name": "Terracotta",
+          "hex": "#a8502f"
+        },
+        {
+          "name": "Forest",
+          "hex": "#3f6b4f"
+        },
+        {
+          "name": "Plum",
+          "hex": "#70405c"
+        }
+      ],
+      "description": "A bias-cut midi dress in liquid Tencel-linen. It moves like water, packs to nothing, and needs no ironing.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 750\"><rect width=\"600\" height=\"750\" fill=\"#f1e6de\"/><ellipse cx=\"300\" cy=\"668\" rx=\"160\" ry=\"18\" fill=\"#e2d2c8\"/><path d=\"M250 150 L350 150 L365 235 C410 330 455 470 470 640 C390 675 210 675 130 640 C145 470 190 330 235 235 Z\" fill=\"#a8502f\"/><path d=\"M250 150 L300 215 L350 150\" fill=\"none\" stroke=\"#8a3f24\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M235 235 C270 300 330 300 365 235\" fill=\"none\" stroke=\"#8a3f24\" stroke-width=\"6\"/><line x1=\"220\" y1=\"330\" x2=\"185\" y2=\"630\" stroke=\"#8a3f24\" stroke-width=\"4\" opacity=\"0.6\"/><line x1=\"380\" y1=\"330\" x2=\"415\" y2=\"630\" stroke=\"#8a3f24\" stroke-width=\"4\" opacity=\"0.6\"/></svg>"
+    },
+    {
+      "id": "khadi-overshirt",
+      "name": "Khadi Overshirt",
+      "category": "Shirts",
+      "price": 2890,
+      "compareAt": 3290,
+      "badge": "Conscious",
+      "stock": 15,
+      "lowStock": 6,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Ochre",
+          "hex": "#c99a3f"
+        },
+        {
+          "name": "Slate",
+          "hex": "#5f6f7d"
+        }
+      ],
+      "description": "Hand-spun khadi overshirt with patch pockets and natural corozo buttons. One of 120 pieces per season.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 750\"><rect width=\"600\" height=\"750\" fill=\"#f0eadc\"/><ellipse cx=\"300\" cy=\"662\" rx=\"168\" ry=\"18\" fill=\"#ded6c4\"/><path d=\"M210 185 L265 162 L300 200 L335 162 L390 185 L460 300 L405 338 L376 295 L376 610 L224 610 L224 295 L195 338 L140 300 Z\" fill=\"#c99a3f\"/><path d=\"M265 162 L300 240 L335 162\" fill=\"none\" stroke=\"#9f772a\" stroke-width=\"10\" stroke-linejoin=\"round\"/><line x1=\"300\" y1=\"240\" x2=\"300\" y2=\"610\" stroke=\"#9f772a\" stroke-width=\"6\"/><rect x=\"232\" y=\"360\" width=\"54\" height=\"60\" rx=\"4\" fill=\"none\" stroke=\"#9f772a\" stroke-width=\"5\"/><rect x=\"314\" y=\"360\" width=\"54\" height=\"60\" rx=\"4\" fill=\"none\" stroke=\"#9f772a\" stroke-width=\"5\"/><circle cx=\"300\" cy=\"290\" r=\"6\" fill=\"#f0eadc\"/><circle cx=\"300\" cy=\"345\" r=\"6\" fill=\"#f0eadc\"/><circle cx=\"300\" cy=\"420\" r=\"6\" fill=\"#f0eadc\"/></svg>"
+    },
+    {
+      "id": "co-ord-set",
+      "name": "Co-ord Set",
+      "category": "Sets",
+      "price": 3890,
+      "compareAt": 4490,
+      "badge": "Set",
+      "stock": 10,
+      "lowStock": 5,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        {
+          "name": "Sage",
+          "hex": "#6e8064"
+        },
+        {
+          "name": "Clay",
+          "hex": "#b0613a"
+        },
+        {
+          "name": "Ink",
+          "hex": "#1e1b16"
+        }
+      ],
+      "description": "Two-piece co-ord in soft cotton-linen: a cropped camp shirt and wide-leg trousers. Buy the set and save.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 750\"><rect width=\"600\" height=\"750\" fill=\"#e7e9de\"/><ellipse cx=\"300\" cy=\"668\" rx=\"175\" ry=\"18\" fill=\"#d5d9c8\"/><path d=\"M225 145 L275 128 L300 158 L325 128 L375 145 L418 240 L375 262 L355 232 L355 415 L245 415 L245 232 L225 262 L182 240 Z\" fill=\"#6e8064\"/><path d=\"M275 128 L300 180 L325 128\" fill=\"none\" stroke=\"#56684d\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M245 470 L355 470 L390 640 L312 640 L300 520 L288 640 L210 640 Z\" fill=\"#8d9c82\"/><rect x=\"245\" y=\"470\" width=\"110\" height=\"28\" fill=\"#748569\"/></svg>"
+    }
+  ]
+}

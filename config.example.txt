@@ -1,0 +1,32 @@
+# 1. Paste your API key after LLM_API_KEY=   2. Save   3. Run: python start.py
+# config.txt stays on your computer. It is never uploaded to GitHub.
+LLM_API_KEY=
+
+# Claude is the default. Get a key at https://platform.claude.com (API use is billed separately from the Claude app).
+LLM_MODEL=claude-sonnet-5-6
+LLM_BASE_URL=https://api.anthropic.com/v1
+
+# Claude only: needed if your key is not limited to one workspace (starts with wrkspc_)
+ANTHROPIC_WORKSPACE_ID=
+
+# Other providers work too. Change LLM_BASE_URL and use that provider's model name:
+#   OpenAI : https://api.openai.com/v1
+#   Gemini : https://generativelanguage.googleapis.com/v1beta/openai
+#   Groq   : https://api.groq.com/openai/v1
+#   Ollama : http://localhost:11434/v1   (runs on your PC, no key needed)
+
+# Safety limits. The run stops at whichever comes first.
+# Rounds of write-and-check (never more than 5)
+MAX_ROUNDS=5
+# All tokens in one run, input and output together
+MAX_TOTAL_TOKENS=100000
+# Longest single answer
+MAX_OUTPUT_TOKENS=16000
+# Wait this long for one answer, then retry
+REQUEST_TIMEOUT_SECONDS=240
+MAX_RETRIES=2
+# Longest time spent on the whole run
+MAX_MINUTES=15
+# Optional, for the cost estimate (your provider's price per 1 million tokens)
+PRICE_IN_PER_MILLION=0
+PRICE_OUT_PER_MILLION=0

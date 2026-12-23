@@ -1,0 +1,13 @@
+# Secrets and local data: never commit
+config.txt
+.env
+shop-data/
+
+# Local output
+runs/
+_archive/
+__pycache__/
+*.pyc
+.venv/
+*.log
+vastra3-data/

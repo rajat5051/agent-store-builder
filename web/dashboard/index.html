@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VASTRA Owner Console</title>
+  <meta name="description" content="VASTRA owner dashboard: stock, invoices and total sales.">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="shell">
+    <section id="login-view" class="login-card" aria-labelledby="login-title">
+      <p class="eyebrow">VASTRA · Modern Indian Essentials</p>
+      <h1 id="login-title">Owner console</h1>
+      <p class="muted">Sign in with the owner passcode to manage stock, invoices and sales. This console is private; the storefront stays public.</p>
+      <form id="login-form" class="stack" novalidate>
+        <div class="field">
+          <label class="field-label" for="login-passcode">Owner passcode</label>
+          <input id="login-passcode" name="passcode" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="button button-primary" id="login-submit" type="submit">Sign in</button>
+        <p class="status-line" id="login-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="app-view" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Owner console</p>
+          <h1>VASTRA dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="button button-ghost" id="refresh-button" type="button">Refresh</button>
+          <button class="button button-ghost" id="logout-button" type="button">Sign out</button>
+        </div>
+      </header>
+      <p class="status-line" id="app-status" role="status" aria-live="polite"></p>
+
+      <nav class="tabs" id="tabs" aria-label="Console sections">
+        <button class="tab-button" type="button" data-tab="overview" aria-pressed="true">Overview</button>
+        <button class="tab-button" type="button" data-tab="stock" aria-pressed="false">Stock</button>
+        <button class="tab-button" type="button" data-tab="invoices" aria-pressed="false">Invoices</button>
+      </nav>
+
+      <section id="tab-overview" class="panel" aria-labelledby="overview-title">
+        <h2 id="overview-title">Overview</h2>
+        <div class="kpi-grid" id="kpi-grid">
+          <article class="kpi"><p class="kpi-label">Total sales</p><p class="kpi-value" id="stat-total-sales">—</p><p class="kpi-note">Paid invoices only</p></article>
+          <article class="kpi"><p class="kpi-label">Paid invoices</p><p class="kpi-value" id="stat-paid-invoices">—</p><p class="kpi-note">Storefront + in-store</p></article>
+          <article class="kpi"><p class="kpi-label">Pieces sold</p><p class="kpi-value" id="stat-units-sold">—</p><p class="kpi-note">Units across paid invoices</p></article>
+          <article class="kpi"><p class="kpi-label">Average order</p><p class="kpi-value" id="stat-avg-order">—</p><p class="kpi-note">Total sales ÷ paid invoices</p></article>
+          <article class="kpi"><p class="kpi-label">Inventory value</p><p class="kpi-value" id="stat-inventory-value">—</p><p class="kpi-note">Retail value of stock on hand</p></article>
+          <article class="kpi"><p class="kpi-label">Low-stock alerts</p><p class="kpi-value" id="stat-low-stock">—</p><p class="kpi-note">At or below the alert level</p></article>
+        </div>
+
+        <div class="split">
+          <article class="card">
+            <h3>Sales · last 7 days</h3>
+            <div class="chart" id="sales-chart" role="img" aria-label="Bar chart of daily paid sales for the last seven days"></div>
+          </article>
+          <article class="card">
+            <h3>Low stock</h3>
+            <div id="low-stock-list"></div>
+          </article>
+        </div>
+
+        <div class="split">
+          <article class="card">
+            <h3>Top sellers</h3>
+            <div id="top-sellers-list"></div>
+          </article>
+          <article class="card">
+            <h3>Recent stock movements</h3>
+            <div id="movement-list"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <h3>Recent invoices</h3>
+          <div id="recent-invoices"></div>
+        </article>
+      </section>
+
+      <section id="tab-stock" class="panel" hidden aria-labelledby="stock-title">
+        <div class="panel-head">
+          <h2 id="stock-title">Stock</h2>
+          <button class="button button-primary" id="add-product-button" type="button">Add product</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="stock-table">
+            <thead>
+              <tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">In stock</th><th scope="col">Alert level</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+            </thead>
+            <tbody id="stock-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-invoices" class="panel" hidden aria-labelledby="invoices-title">
+        <div class="panel-head">
+          <h2 id="invoices-title">Invoices</h2>
+          <div class="filters">
+            <div class="field field-inline">
+              <label class="field-label" for="invoice-filter">Show</label>
+              <select id="invoice-filter">
+                <option value="">All invoices</option>
+                <option value="paid">Paid</option>
+                <option value="void">Void</option>
+              </select>
+            </div>
+            <button class="button button-primary" id="new-invoice-button" type="button">New manual invoice</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="invoice-table">
+            <thead>
+              <tr><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col">Customer</th><th scope="col">Source</th><th scope="col">Items</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+            </thead>
+            <tbody id="invoice-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="stock-dialog" aria-labelledby="stock-dialog-title">
+    <div class="dialog-head"><h2 id="stock-dialog-title">Adjust stock</h2><button class="icon-button dialog-close" type="button" data-close="stock-dialog" aria-label="Close dialog">×</button></div>
+    <form id="stock-form" class="stack" novalidate>
+      <p class="muted" id="stock-product-name"></p>
+      <div class="field">
+        <label class="field-label" for="stock-mode">Adjustment type</label>
+        <select id="stock-mode">
+          <option value="set">Set exact stock count</option>
+          <option value="add">Receive stock (add)</option>
+          <option value="remove">Remove stock (damage, samples)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="stock-qty">Quantity</label>
+        <input id="stock-qty" type="number" min="0" step="1" inputmode="numeric" required>
+      </div>
+      <div class="field">
+        <label class="field-label" for="stock-note">Note (optional)</label>
+        <input id="stock-note" type="text" maxlength="120" placeholder="e.g. stocktake, new delivery">
+      </div>
+      <p class="status-line" id="stock-form-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="button button-ghost" type="button" data-close="stock-dialog">Cancel</button>
+        <button class="button button-primary" id="stock-submit" type="submit">Save stock</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="edit-dialog" aria-labelledby="edit-dialog-title">
+    <div class="dialog-head"><h2 id="edit-dialog-title">Edit product</h2><button class="icon-button dialog-close" type="button" data-close="edit-dialog" aria-label="Close dialog">×</button></div>
+    <form id="edit-form" class="stack" novalidate>
+      <div class="field"><label class="field-label" for="edit-name">Name</label><input id="edit-name" type="text" maxlength="80" required></div>
+      <div class="field"><label class="field-label" for="edit-category">Category</label><input id="edit-category" type="text" maxlength="40" required></div>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="edit-price">Price (₹)</label><input id="edit-price" type="number" min="1" step="1" required></div>
+        <div class="field"><label class="field-label" for="edit-compare">Compare-at (₹, optional)</label><input id="edit-compare" type="number" min="0" step="1"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="edit-low">Low-stock alert level</label><input id="edit-low" type="number" min="0" step="1" required></div>
+        <div class="field"><label class="field-label" for="edit-badge">Badge</label><input id="edit-badge" type="text" maxlength="24"></div>
+      </div>
+      <div class="looks" id="edit-looks" role="group" aria-label="Photos and colours"></div>
+      <div class="field"><label class="field-label" for="edit-description">Description</label><textarea id="edit-description" rows="3" maxlength="400"></textarea></div>
+      <label class="check"><input id="edit-active" type="checkbox"> Visible on the storefront</label>
+      <p class="status-line" id="edit-form-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="button button-ghost" type="button" data-close="edit-dialog">Cancel</button>
+        <button class="button button-primary" id="edit-submit" type="submit">Save product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="add-dialog" aria-labelledby="add-dialog-title">
+    <div class="dialog-head"><h2 id="add-dialog-title">Add product</h2><button class="icon-button dialog-close" type="button" data-close="add-dialog" aria-label="Close dialog">×</button></div>
+    <form id="add-form" class="stack" novalidate>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="add-id">Product id (slug)</label><input id="add-id" type="text" maxlength="40" placeholder="linen-scarf" required></div>
+        <div class="field"><label class="field-label" for="add-name">Name</label><input id="add-name" type="text" maxlength="80" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="add-category">Category</label><input id="add-category" type="text" maxlength="40" placeholder="Accessories" required></div>
+        <div class="field"><label class="field-label" for="add-price">Price (₹)</label><input id="add-price" type="number" min="1" step="1" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="add-stock">Opening stock</label><input id="add-stock" type="number" min="0" step="1" value="0" required></div>
+        <div class="field"><label class="field-label" for="add-low">Low-stock alert level</label><input id="add-low" type="number" min="0" step="1" value="5" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="add-badge">Badge</label><input id="add-badge" type="text" maxlength="24" placeholder="New"></div>
+        <div class="field"><label class="field-label" for="add-sizes">Sizes (comma separated)</label><input id="add-sizes" type="text" maxlength="80" placeholder="One Size"></div>
+      </div>
+      <div class="looks" id="add-looks" role="group" aria-label="Photos and colours"></div>
+      <div class="field"><label class="field-label" for="add-description">Description</label><textarea id="add-description" rows="3" maxlength="400"></textarea></div>
+      <p class="status-line" id="add-form-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="button button-ghost" type="button" data-close="add-dialog">Cancel</button>
+        <button class="button button-primary" id="add-submit" type="submit">Create product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="invoice-dialog" aria-labelledby="invoice-dialog-title">
+    <div class="dialog-head"><h2 id="invoice-dialog-title">New manual invoice</h2><button class="icon-button dialog-close" type="button" data-close="invoice-dialog" aria-label="Close dialog">×</button></div>
+    <form id="invoice-form" class="stack" novalidate>
+      <p class="muted">For walk-in and phone orders. Stock is reserved the moment the invoice is created.</p>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="inv-customer">Customer name</label><input id="inv-customer" type="text" maxlength="80" placeholder="Walk-in customer"></div>
+        <div class="field"><label class="field-label" for="inv-email">Customer email (optional)</label><input id="inv-email" type="email" maxlength="120"></div>
+      </div>
+      <div class="field">
+        <span class="field-label" id="invoice-lines-label">Items</span>
+        <div id="invoice-lines" class="invoice-lines" role="group" aria-labelledby="invoice-lines-label"></div>
+        <button class="button button-ghost button-small" id="add-line-button" type="button">Add item line</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="field-label" for="inv-discount">Discount (₹, optional)</label><input id="inv-discount" type="number" min="0" step="1" value="0"></div>
+        <div class="field"><label class="field-label" for="inv-notes">Notes (optional)</label><input id="inv-notes" type="text" maxlength="300"></div>
+      </div>
+      <p class="status-line" id="invoice-form-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="button button-ghost" type="button" data-close="invoice-dialog">Cancel</button>
+        <button class="button button-primary" id="invoice-submit" type="submit">Create invoice</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog-wide" id="invoice-view-dialog" aria-labelledby="invoice-view-title">
+    <div class="dialog-head"><h2 id="invoice-view-title">Invoice</h2><button class="icon-button dialog-close" type="button" data-close="invoice-view-dialog" aria-label="Close dialog">×</button></div>
+    <div id="invoice-view" class="invoice-view"></div>
+    <p class="status-line" id="invoice-view-status" role="status" aria-live="polite"></p>
+    <div class="dialog-actions">
+      <button class="button button-ghost" id="print-invoice" type="button">Print</button>
+      <button class="button button-danger" id="void-invoice" type="button" hidden>Void invoice</button>
+      <button class="button button-primary" type="button" data-close="invoice-view-dialog">Close</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
